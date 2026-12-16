@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exchange Rate Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+ <h1>Exchange Rate Dashboard</h1>
+ <p>Bank Negara Malaysia</p>
+ </header>
+
+ <main>
+
+<p id="updateBnm">Loading...</p>
+
+    <div class="duit-card">
+    <h3>Australia (AUD)</h3>
+    <p id="AUD">Loading...</p>
+    </div><br>
+
+    <div class="duit-card">
+     <h3>Canada (CAD)</h3>
+     <p id="CAD">Loading...</p>
+    </div><br>
+
+    <div class="duit-card">
+    <h3>Japan (JPY)</h3>
+    <p id="JPY">Loading...</p>
+    </div>
+</div>
+ 
+<button onclick="exchangeRate()">Refresh Data</button>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
