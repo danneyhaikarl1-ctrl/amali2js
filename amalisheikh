@@ -1,0 +1,59 @@
+async function exchangeRate() {
+
+    const AUD = document.getElementById("AUD");
+    const CAD = document.getElementById("CAD");
+    const JPY = document.getElementById("JPY");
+    const updateBnm = document.getElementById("updateBnm");
+
+
+    try {
+     updateBnm.textContent = "Loading data...";
+
+     const response = await fetch(
+     "https://open.er-api.com/v6/latest/MYR"
+     );
+    
+     if (!response.ok) {
+         throw new Error("Gagal mendapatkan data dari API");
+    }
+
+    const data = await response.json();
+    
+    if (data.result !== "success") {
+         throw new Error("API Error");
+    }
+
+     const audMiddle = 1 / data.rates.AUD;  
+     const cadMiddle = 1 / data.rates.CAD;
+     const jpyMiddle = 1 / data.rates.JPY;
+
+         const spread = 0.01;
+
+        function displayRate(element, middleRate) {
+    
+            const buyingRate = middleRate * (1 - spread);
+            const sellingRate = middleRate * (1 + spread);
+
+     element.innerHTML = `
+         <p>Buying Rate: RM ${buyingRate.toFixed(4)}</p>
+         <p>Selling Rate: RM ${sellingRate.toFixed(4)}</p>
+         <p>Middle Rate: RM ${middleRate.toFixed(4)}</p>
+        `;
+        }
+
+     displayRate(AUD, audMiddle);
+     displayRate(CAD, cadMiddle);
+     displayRate(JPY, jpyMiddle);
+
+        updateBnm.textContent =
+        "Last Updated: " + data.time_last_update_utc;
+
+     } catch (error) {
+
+        console.log("Error:", error);
+        updateBnm.textContent = "Gagal papar data.";
+
+     }
+}
+
+exchangeRate();
